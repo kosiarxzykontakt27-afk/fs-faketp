@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "fs-faketp",
+  "version": "${version}",
+  "name": "fs-faketp",
+  "description": "Fake teleport: klientowy podglad gracza jak w spectatorze. /fs-tp <nick>",
+  "authors": ["you"],
+  "environment": "client",
+  "entrypoints": { "client": ["pl.fsfaketp.FsFakeTpClient"] },
+  "mixins": ["fs-faketp.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

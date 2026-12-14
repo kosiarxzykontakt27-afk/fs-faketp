@@ -1,0 +1,5 @@
+Wymagania: JDK 21 + Gradle 8.12+ (lub IntelliJ).
+1) Otworz cmd w tym folderze
+2) gradle build
+3) Jar: build/libs/fs-faketp-1.0.0.jar  (NIE ten z -sources)
+4) Wrzuc do mods/ razem z Fabric API 0.119.2+1.21.4
