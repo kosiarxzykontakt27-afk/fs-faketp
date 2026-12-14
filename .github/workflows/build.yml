@@ -7,9 +7,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: fs-faketp
     steps:
       - uses: actions/checkout@v4
 
@@ -22,10 +19,16 @@ jobs:
         with:
           gradle-version: 8.12
 
+      - name: Find project
+        run: |
+          F=$(find . -name settings.gradle -not -path './.git/*' | head -1)
+          echo "Found: $F"
+          echo "DIR=$(dirname "$F")" >> $GITHUB_ENV
+
       - name: Build
-        run: gradle build
+        run: cd "$DIR" && gradle build
 
       - uses: actions/upload-artifact@v4
         with:
           name: fs-faketp
-          path: fs-faketp/build/libs/*.jar
+          path: ${{ env.DIR }}/build/libs/*.jar
